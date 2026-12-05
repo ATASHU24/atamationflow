@@ -145,9 +145,15 @@ export function Sidebar({
 
       {/* Quiet Release Footer Note */}
       <div className="border-t border-slate-200 px-5 py-4 text-xs text-slate-500">
-        <div className="font-medium text-slate-700">Demonstration Mode</div>
+        <div className="flex items-center gap-1.5 font-medium text-emerald-700">
+          <span
+            className="h-2 w-2 rounded-full bg-emerald-500"
+            aria-hidden="true"
+          />
+          Live AI Mode
+        </div>
         <p className="mt-1 leading-relaxed text-slate-500">
-          Validated local workflow blueprints, exports, and browser storage.
+          Powered by Gemini AI with starter blueprints, exports, and local browser storage.
         </p>
       </div>
     </div>
