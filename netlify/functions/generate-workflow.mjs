@@ -126,7 +126,7 @@ USER BRIEF:
 ${brief}`;
 
     const geminiRes = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -146,7 +146,7 @@ ${brief}`;
     if (!geminiRes.ok) {
       const errText = await geminiRes.text();
       return Response.json(
-        { error: "Gemini API request failed.", details: errText },
+        { error: `Gemini API error (${geminiRes.status}): ${errText}` },
         { status: geminiRes.status }
       );
     }
@@ -172,7 +172,7 @@ ${brief}`;
     return Response.json({ workflow });
   } catch (err) {
     return Response.json(
-      { error: "Failed to generate workflow.", details: err.message },
+      { error: `Failed to generate workflow: ${err.message}` },
       { status: 500 }
     );
   }
