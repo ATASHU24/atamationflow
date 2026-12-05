@@ -1,0 +1,6 @@
+{
+  "name": "ATAMATIONFLOW",
+  "description": "Describe. Visualize. Automate. Plan and visualize automation workflows for Zapier, Make.com, and n8n.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
