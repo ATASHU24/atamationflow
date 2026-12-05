@@ -108,8 +108,12 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0 text-xs text-slate-600">
-            <span className="font-medium text-indigo-700 whitespace-nowrap">
-              Demonstration Mode
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 whitespace-nowrap">
+              <span
+                className="h-2 w-2 rounded-full bg-emerald-500"
+                aria-hidden="true"
+              />
+              Live AI Mode
             </span>
           </div>
         </header>
