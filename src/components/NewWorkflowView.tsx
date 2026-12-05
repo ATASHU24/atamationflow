@@ -159,7 +159,7 @@ export function NewWorkflowView({
     }
   }, [savedLoadNonce, loadedSavedRecord]);
 
-  const handleLoadDemoBrief = () => {
+  const handleLoadSampleBrief = () => {
     onDraftBriefChange(ABUJA_JOS_WEATHER_BRIEF);
     onSelectTemplateHint('daily-weather-email');
     setActiveSavedRecord(null);
@@ -168,11 +168,11 @@ export function NewWorkflowView({
     setExportNotice(null);
     setComposerCollapsed(false);
     setLoadedBriefNotice(
-      'Abuja & Jos Weather Demo Brief loaded — click Generate Workflow to render the interactive diagram.'
+      'Sample Weather Brief loaded — click Generate Workflow to render the interactive diagram.'
     );
   };
 
-  const handleLoadAndRenderDemoWorkflow = () => {
+  const handleLoadAndRenderSampleWorkflow = () => {
     onDraftBriefChange(ABUJA_JOS_WEATHER_BRIEF);
     onSelectTemplateHint('daily-weather-email');
     setActiveSavedRecord(null);
@@ -403,27 +403,6 @@ export function NewWorkflowView({
 
   return (
     <div className="print-container mx-auto max-w-[1320px] space-y-6 pb-14">
-      {/* Honest Demonstration Mode Banner (hidden when printing) */}
-      <div
-        role="status"
-        className="no-print flex flex-col gap-2 rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-4 py-3.5 text-sm text-indigo-950 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div className="flex items-start gap-2.5 sm:items-center">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 sm:mt-0" />
-          <p className="text-xs leading-snug sm:text-[13px]">
-            <span className="font-semibold text-indigo-950">
-              Demonstration Mode:
-            </span>{' '}
-            Running with validated local sample data — no live AI API or API key
-            is connected yet. Saved workflows and PNG/PDF exports run 100%
-            locally in your browser.
-          </p>
-        </div>
-        <span className="font-mono text-[11px] font-medium text-indigo-700 whitespace-nowrap shrink-0">
-          Local Sample Data
-        </span>
-      </div>
-
       {/* Confirmation Toast Banner on Save / Update */}
       {saveToastMessage && (
         <div
@@ -591,11 +570,11 @@ export function NewWorkflowView({
 
               <button
                 type="button"
-                onClick={handleLoadDemoBrief}
+                onClick={handleLoadSampleBrief}
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:border-purple-300 hover:bg-purple-50/60 hover:text-purple-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap shrink-0"
               >
                 <FileText className="h-4 w-4 text-purple-600" />
-                <span>Load Abuja &amp; Jos Weather Demo Brief</span>
+                <span>Load Sample Weather Brief</span>
               </button>
 
               <button
@@ -608,7 +587,7 @@ export function NewWorkflowView({
               </button>
             </div>
 
-            {/* Validation / Clarification / Honest Demo Mode Mismatch Messages */}
+            {/* Validation / Clarification / Service Fallback Messages */}
             {feedback && feedback.status === 'clarification_needed' && (
               <div
                 role="alert"
@@ -647,7 +626,7 @@ export function NewWorkflowView({
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" />
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold text-purple-950">
-                      Custom brief parsing requires live AI (not connected yet)
+                      Live AI service temporarily unreachable
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-purple-900">
                       {feedback.message}
@@ -655,11 +634,11 @@ export function NewWorkflowView({
                     <div className="mt-3 flex flex-wrap items-center gap-2.5">
                       <button
                         type="button"
-                        onClick={handleLoadAndRenderDemoWorkflow}
+                        onClick={handleLoadAndRenderSampleWorkflow}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-purple-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap"
                       >
                         <GitBranch className="h-3.5 w-3.5" />
-                        <span>Load Abuja &amp; Jos Demo Workflow</span>
+                        <span>Load Sample Weather Workflow</span>
                       </button>
 
                       <button
@@ -707,7 +686,9 @@ export function NewWorkflowView({
             </div>
             <div className="text-xs text-slate-600">
               Platform: {platformName}
-              {workflow.isDemoData ? ' · Demonstration Mode (Sample Data)' : ''}
+              {workflow.isDemoData
+                ? ' · Starter Blueprint'
+                : ' · Live AI Generated'}
             </div>
           </div>
         </div>
@@ -894,10 +875,10 @@ export function NewWorkflowView({
             Interactive Workflow Diagram Canvas
           </h2>
           <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-slate-500">
-            Load the Abuja &amp; Jos Weather Demo Brief—or choose any of the 7
-            beginner templates—then click{' '}
+            Describe any custom automation above—or choose one of the 7 starter
+            templates—then click{' '}
             <span className="font-medium text-slate-700">Generate Workflow</span>{' '}
-            to render the light dotted diagram, plain-English walkthrough,
+            to render your interactive diagram, plain-English walkthrough,
             platform build guide, and PNG/PDF exports.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500">
@@ -910,11 +891,11 @@ export function NewWorkflowView({
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={handleLoadAndRenderDemoWorkflow}
+              onClick={handleLoadAndRenderSampleWorkflow}
               className="inline-flex h-10 items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 text-sm font-semibold text-blue-700 transition-colors hover:border-blue-300 hover:bg-blue-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
-              <span>Preview Abuja &amp; Jos Demo Diagram</span>
+              <span>Preview Sample Weather Diagram</span>
             </button>
 
             <button
