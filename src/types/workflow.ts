@@ -152,7 +152,7 @@ export interface WorkflowGenerationResponse {
   validation?: WorkflowValidationResult;
   message: string;
   suggestions?: string[];
-  source: 'demonstration-mode';
+  source: 'demonstration-mode' | 'live-ai';
 }
 
 export interface SavedWorkflowRecord {
